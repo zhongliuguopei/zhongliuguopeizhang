@@ -1,0 +1,70 @@
+#!/bin/bash
+# 中留国培官网部署脚本
+# 使用方法：将整个zhongliuguopei文件夹内容上传到GitHub，然后连接Netlify
+
+echo "=============================================="
+echo "  中留国培官网 - GitHub + Netlify 部署脚本"
+echo "=============================================="
+echo ""
+
+# 检查是否有GitHub CLI
+if command -v gh &> /dev/null; then
+    echo "[1/4] 检测到GitHub CLI，正在创建仓库..."
+    gh repo create zhongliuguopei --public --source=. --description "中留国培（武汉）教育科技有限公司官网"
+    
+    echo "[2/4] 推送到GitHub..."
+    git push -u origin master
+    
+    echo "[3/4] 仓库创建完成！"
+    echo ""
+    echo "请继续以下步骤："
+    echo "1. 访问 https://app.netlify.com"
+    echo "2. 点击 'Add new site' → 'Import an existing project'"
+    echo "3. 选择 'GitHub'，选择 'zhongliuguopei' 仓库"
+    echo "4. 设置 Publish directory: ."
+    echo "5. 点击 Deploy"
+else
+    echo "[提示] 未检测到GitHub CLI"
+    echo ""
+fi
+
+echo ""
+echo "=============================================="
+echo "  手动部署步骤（推荐）"
+echo "=============================================="
+echo ""
+echo "第1步：创建GitHub仓库"
+echo "  1. 访问 https://github.com"
+echo "  2. 登录后，点击 '+' → 'New repository'"
+echo "  3. Repository name: zhongliuguopei"
+echo "  4. 选择 'Public'"
+echo "  5. 点击 'Create repository'"
+echo ""
+echo "第2步：上传代码"
+echo "  方法A（推荐 - 使用Git）："
+echo "    git remote add origin https://github.com/YOUR_USERNAME/zhongliuguopei.git"
+echo "    git push -u origin master"
+echo ""
+echo "  方法B（手动上传）："
+echo "    1. 在仓库页面点击 'uploading an existing file'"
+echo "    2. 将 d:\\zhongliuguopei 文件夹中的所有文件拖入"
+echo "    3. 点击 'Commit changes'"
+echo ""
+echo "第3步：连接Netlify"
+echo "  1. 访问 https://app.netlify.com"
+echo "  2. 点击 'Add new site' → 'Import an existing project'"
+echo "  3. 选择 'GitHub'，登录授权"
+echo "  4. 选择 'zhongliuguopei' 仓库"
+echo "  5. 设置:"
+echo "     - Build command: (留空)"
+echo "     - Publish directory: ."
+echo "  6. 点击 'Deploy site'"
+echo ""
+echo "第4步：获取公网地址"
+echo "  部署完成后，Netlify会生成类似以下的URL："
+echo "  https://zhongliuguopei-xxxxx.netlify.app"
+echo ""
+echo "=============================================="
+echo ""
+echo "部署完成！公网地址格式: https://xxx.netlify.app"
+echo ""
